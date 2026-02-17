@@ -54,6 +54,13 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       }
     }
     
+    
+    for (let i = 0; i < logoImages.length; i++) {
+      const logoImageEl = logoImages[i]
+      logoImageEl.dispatchEvent(new MouseEvent("mouseout", { bubbles: true}));
+      logoImageEl.dispatchEvent(new MouseEvent("mouseleave", { bubbles: true}));
+    }
+    
     console.log('websiteAndNames', websitesAndNames)
 
     const payload = {
