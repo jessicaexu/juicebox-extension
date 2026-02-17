@@ -14,6 +14,8 @@ async function getActiveTab() {
 async function getPageContent(tabId) {
   return new Promise((resolve, reject) => {
     chrome.tabs.sendMessage(tabId, { type: "GET_PAGE_CONTENT" }, (response) => {
+      console.log('response', response)
+      console.log('chrome runtime', chrome.runtime.lastError)
       if (chrome.runtime.lastError) {
         reject(new Error(chrome.runtime.lastError.message));
         return;
@@ -48,6 +50,7 @@ async function requestAnalysis(payload, backendUrl) {
 
 analyzeBtn.addEventListener("click", async () => {
   analyzeBtn.disabled = true;
+  console.log('setting up sidepanel click')
   setResult("Reading page content...");
 
   try {
@@ -57,15 +60,15 @@ analyzeBtn.addEventListener("click", async () => {
     }
 
     const payload = await getPageContent(tab.id);
-    if (!payload?.pageText) {
-      throw new Error("No page text found");
-    }
+    
+    console.log("payload: ", payload)
+    
 
     setResult("Sending to backend/OpenAI...");
     const result = await requestAnalysis(payload, backendUrlInput.value.trim());
     setResult(result);
   } catch (error) {
-    setResult(`Error: ${error.message}`);
+    // setResult(`Error: ${error.message}`);
   } finally {
     analyzeBtn.disabled = false;
   }
