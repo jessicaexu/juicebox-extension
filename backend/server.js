@@ -34,6 +34,9 @@ app.post("/api/analyze", async (req, res) => {
     
     const completion = await openai.responses.create({
       model: "gpt-5",
+      reasoning: {
+        effort: 'low',
+      },
       input: [
         {
           role: "system",
