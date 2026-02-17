@@ -1,65 +1,66 @@
-chrome.runtime.onMessage.addListener(async (message, _sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   console.log('in contentjs', message?.type)
   if (message?.type !== "GET_PAGE_CONTENT") return false;
 
-  console.log('fetching')
-  const logoImages = document.querySelectorAll('img[alt*="logo"]')
-  
-  console.log('logoImages', logoImages)
-  
-  const websitesAndNames = {}
-  
-  console.log('logl names', logoImages)
-  
-  for (let i = 0; i < logoImages.length; i++) {
-    const logoImageEl = logoImages[i]
-    logoImageEl.dispatchEvent(new MouseEvent("mouseover", { bubbles: true}));
+  (async () => {
+    console.log('fetching')
+    const logoImages = document.querySelectorAll('img[alt*="logo"]')
     
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    console.log('logoImages', logoImages)
     
-    const tooltipList =  document.querySelectorAll('div[role*="tooltip"]');
+    const websitesAndNames = {}
+    
+    console.log('logl names', logoImages)
+    
+    for (let i = 0; i < logoImages.length; i++) {
+      const logoImageEl = logoImages[i]
+      logoImageEl.dispatchEvent(new MouseEvent("mouseover", { bubbles: true}));
+      
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      const tooltipList =  document.querySelectorAll('div[role*="tooltip"]');
 
-    const tooltipEl = tooltipList[tooltipList.length - 1]
-    
-    console.log('tooltipEl', tooltipEl)
-    
-    const tooltipBodyEl = tooltipEl.children[0].children[0];
-    
-    if (!tooltipBodyEl || tooltipBodyEl.children.length < 6) continue
+      const tooltipEl = tooltipList[tooltipList.length - 1]
+      
+      console.log('tooltipEl', tooltipEl)
+      
+      const tooltipBodyEl = tooltipEl?.children?.[0]?.children?.[0];
+      
+      if (!tooltipBodyEl || tooltipBodyEl.children.length < 6) continue
 
-    const companyHeaderEl = tooltipBodyEl.children[0]
-    
-    if(!companyHeaderEl || companyHeaderEl.children.length < 2) continue
-    
-    console.log('companyHeaderEl', companyHeaderEl)
-    
-    const coName = companyHeaderEl.children[1].innerText
-    
-    const coWebsiteEl = tooltipBodyEl.children[5];
+      const companyHeaderEl = tooltipBodyEl.children[0]
+      
+      if(!companyHeaderEl || companyHeaderEl.children.length < 2) continue
+      
+      console.log('companyHeaderEl', companyHeaderEl)
+      
+      const coName = companyHeaderEl.children[1].innerText
+      
+      const coWebsiteEl = tooltipBodyEl.children[5];
 
-    console.log('companyWebsiteEl', coWebsiteEl)
-    
-    if (!coWebsiteEl || coWebsiteEl.children.length == 0 || coWebsiteEl.children[0].children.length < 2) continue;
+      console.log('companyWebsiteEl', coWebsiteEl)
+      
+      if (!coWebsiteEl || coWebsiteEl.children.length == 0 || coWebsiteEl.children[0].children.length < 2) continue;
 
-    const coWebsiteUrl = coWebsiteEl.children[0].children[1].innerText;
-    logoImageEl.dispatchEvent(new MouseEvent("mouseout", { bubbles: true}));
-    
-    websitesAndNames[coName] = {
-      url: coWebsiteUrl
+      const coWebsiteUrl = coWebsiteEl.children[0].children[1].innerText;
+      logoImageEl.dispatchEvent(new MouseEvent("mouseout", { bubbles: true}));
+      
+      websitesAndNames[coName] = {
+        url: coWebsiteUrl
+      }
     }
-  }
-  
-  console.log('websiteAndNames', websitesAndNames)
+    
+    console.log('websiteAndNames', websitesAndNames)
 
-  
-  const payload = {
-    title: document.title,
-    url: window.location.href,
-    companiesDict: websitesAndNames
-  };
+    const payload = {
+      title: document.title,
+      url: window.location.href,
+      companiesDict: websitesAndNames
+    };
 
-  console.log('sending payload')
-  sendResponse(payload);
-  console.log('returning false')
+    console.log('sending payload')
+    sendResponse(payload);
+  })();
+
   return true;
 });
