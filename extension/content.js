@@ -15,12 +15,17 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     for (let i = 0; i < logoImages.length; i++) {
       const logoImageEl = logoImages[i]
       logoImageEl.dispatchEvent(new MouseEvent("mouseover", { bubbles: true}));
+    }
+    
       
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      const tooltipList =  document.querySelectorAll('div[role*="tooltip"]');
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    
 
-      const tooltipEl = tooltipList[tooltipList.length - 1]
+    const tooltipList =  document.querySelectorAll('div[role*="tooltip"]');
+    
+    for (let i = 0; i < tooltipList.length; i++) {
+
+      const tooltipEl = tooltipList[i];
       
       console.log('tooltipEl', tooltipEl)
       
@@ -43,7 +48,6 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       if (!coWebsiteEl || coWebsiteEl.children.length == 0 || coWebsiteEl.children[0].children.length < 2) continue;
 
       const coWebsiteUrl = coWebsiteEl.children[0].children[1].innerText;
-      logoImageEl.dispatchEvent(new MouseEvent("mouseout", { bubbles: true}));
       
       websitesAndNames[coName] = {
         url: coWebsiteUrl
