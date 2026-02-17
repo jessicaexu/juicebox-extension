@@ -1,4 +1,5 @@
 import express from "express";
+import bodyParser from "body-parser";
 import cors from "cors";
 import dotenv from "dotenv";
 import OpenAI from "openai";
@@ -9,7 +10,7 @@ const app = express();
 const port = process.env.PORT || 3000;
 
 app.use(cors());
-app.use(express.json({ limit: "2mb" }));
+app.use(bodyParser.json({ limit: "2mb" }));
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY
@@ -21,45 +22,32 @@ app.get("/health", (_req, res) => {
 
 app.post("/api/analyze", async (req, res) => {
   console.log('received', req)
-  const { title, url, pageText } = req.body || {};
-  return res.status(200).json({ result: "Hello world"});
-
-  if (!pageText || typeof pageText !== "string") {
-    return res.status(400).json({ error: "Missing pageText" });
-  }
+  const { title, url, companiesDict } = req.body || {};
 
   if (!process.env.OPENAI_API_KEY) {
     return res.status(500).json({ error: "OPENAI_API_KEY is not set" });
   }
-
-
   try {
-    const trimmedText = pageText.slice(0, 12000);
+    
+    console.log('companies dict', companiesDict)
 
     const completion = await openai.responses.create({
-      model: "gpt-4.1-mini",
+      model: "gpt-5",
       input: [
         {
           role: "system",
           content:
-            "You summarize webpage content for users of a Chrome extension. Keep it concise and useful."
+            "Your job is to inform the user what each company of the input dict does. You should output a json that has the same keys as the input, with the value being a description of what the company does"
         },
         {
           role: "user",
-          content: `Analyze this webpage and provide:
-1) A 3-bullet summary
-2) Key action items
-3) Important risks/unknowns
-
-Page title: ${title || "Unknown"}
-Page url: ${url || "Unknown"}
-Page content:
-${trimmedText}`
+          content: `${JSON.stringify(companiesDict)}`
         }
       ]
     });
 
     const resultText = completion.output_text || "No response generated.";
+    console.log('result Text', resultText)
     return res.json({ result: resultText });
   } catch (error) {
     console.error("OpenAI request failed:", error);
