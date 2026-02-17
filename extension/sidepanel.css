@@ -61,8 +61,8 @@ button:disabled {
   cursor: not-allowed;
 }
 
-pre {
-  white-space: pre-wrap;
+.result-plain,
+.result-structured {
   background: #ffffff;
   border: 1px solid #e5e7eb;
   border-radius: 8px;
@@ -70,4 +70,57 @@ pre {
   min-height: 120px;
   font-size: 12px;
   line-height: 1.45;
+}
+
+.result-plain {
+  white-space: pre-wrap;
+}
+
+.company-card {
+  border: 1px solid #eef0f3;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: #fafbfc;
+}
+
+.company-card:last-child {
+  margin-bottom: 0;
+}
+
+.company-card h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.company-description {
+  margin: 0 0 8px;
+  color: #4b5563;
+}
+
+.products {
+  display: grid;
+  gap: 8px;
+}
+
+.product-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px;
+  background: #ffffff;
+}
+
+.product-name {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.product-description {
+  color: #4b5563;
+  margin-bottom: 4px;
+}
+
+.product-quantity {
+  font-size: 11px;
+  color: #6b7280;
 }

@@ -31,7 +31,15 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         throw new Error(data.error || "Backend request failed");
       }
 
-      sendResponse({ ok: true, result: data.result });
+      if (data?.success !== true) {
+        sendResponse({
+          ok: false,
+          error: data?.result || data?.error || "Analysis failed"
+        });
+        return;
+      }
+
+      sendResponse({ ok: true, result: data.result, success: data.success });
     } catch (error) {
       sendResponse({ ok: false, error: error.message || "Unknown error" });
     }
