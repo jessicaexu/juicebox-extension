@@ -41,7 +41,16 @@ app.post("/api/analyze", async (req, res) => {
         {
           role: "system",
           content:
-            "Your job is to inform the user what each company of the input dict does. You should output a json that has the same keys as the input, with the value being a description of what the company does"
+            `Your job is to inform the user what each company of the input dict does. If they make hardware products, describe to the user what products they make and approximate annual volumes of the products. You should output a json that has the same keys as the input, with the value being a description of what the company does and the product(s) they make.
+            
+            Your output format is: {
+              [Company_name]: Description
+              - (product 1 name): 
+                - product 1 description 
+                - product 1 volume
+            }
+            
+            `
         },
         {
           role: "user",
