@@ -11,15 +11,19 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   (async () => {
     try {
       const backendUrl = message.backendUrl || DEFAULT_BACKEND_URL;
+      
+      const body = JSON.stringify({
+          title: message.payload?.title,
+          url: message.payload?.url,
+          companiesDict: message.payload?.companiesDict
+        })
+      
+        console.log('body', body)
 
       const response = await fetch(backendUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          title: message.payload?.title,
-          url: message.payload?.url,
-          pageText: message.payload?.pageText
-        })
+        body: body,
       });
 
       const data = await response.json();

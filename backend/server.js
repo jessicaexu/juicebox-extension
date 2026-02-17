@@ -21,16 +21,17 @@ app.get("/health", (_req, res) => {
 });
 
 app.post("/api/analyze", async (req, res) => {
-  console.log('received', req)
   const { title, url, companiesDict } = req.body || {};
+  console.log('companiesDict', companiesDict)
+  if (!companiesDict || typeof companiesDict !== "object") {
+    return res.status(400).json({ error: "Missing companiesDict" });
+  }
 
   if (!process.env.OPENAI_API_KEY) {
     return res.status(500).json({ error: "OPENAI_API_KEY is not set" });
   }
   try {
     
-    console.log('companies dict', companiesDict)
-
     const completion = await openai.responses.create({
       model: "gpt-5",
       input: [
