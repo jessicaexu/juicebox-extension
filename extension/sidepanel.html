@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Analyzer</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Page Analyzer</h1>
+      <p class="subtle">Reads current page DOM and asks your backend/OpenAI for analysis.</p>
+
+      <label for="backendUrl">Backend URL</label>
+      <input id="backendUrl" type="text" value="http://localhost:3000/api/analyze" />
+
+      <button id="analyzeBtn">Analyze This Page</button>
+
+      <section>
+        <h2>Result</h2>
+        <pre id="result">No result yet.</pre>
+      </section>
+    </main>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
